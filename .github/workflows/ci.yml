@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Compile main and test sources
+        run: |
+          mkdir -p out/main out/test
+          find src/main/java -name "*.java" > sources.txt
+          javac --release 25 -d out/main @sources.txt
+          find src/test/java -name "*.java" > test-sources.txt
+          javac --release 25 -cp out/main -d out/test @test-sources.txt
+
+      - name: Run test suite
+        run: java -ea -cp out/main:out/test io.github.sudhanshu.logsentinel.TestSuite
+
+      - name: Run CLI smoke check on sample logs
+        run: |
+          java -cp out/main io.github.sudhanshu.logsentinel.Main analyze samples/auth.log samples/access.log samples/events.jsonl --format json --out /tmp/report.json
+          test -s /tmp/report.json

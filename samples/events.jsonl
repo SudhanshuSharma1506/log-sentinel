@@ -1,0 +1,6 @@
+{"timestamp":"2026-12-03T01:15:01Z","ip":"203.0.113.200","event":"AUTH_FAILURE","user":"alice","path":"/auth/token","status":401}
+{"timestamp":"2026-12-03T01:15:04Z","ip":"203.0.113.200","event":"AUTH_FAILURE","user":"bob","path":"/auth/token","status":401}
+{"timestamp":"2026-12-03T01:15:07Z","ip":"203.0.113.200","event":"AUTH_FAILURE","user":"charlie","path":"/auth/token","status":401}
+{"timestamp":"2026-12-03T01:15:10Z","ip":"203.0.113.200","event":"AUTH_FAILURE","user":"dave","path":"/auth/token","status":401}
+{"timestamp":"2026-12-03T01:15:13Z","ip":"203.0.113.200","event":"AUTH_FAILURE","user":"eve","path":"/auth/token","status":401}
+{"timestamp":"2026-12-03T01:15:20Z","ip":"198.51.100.12","event":"AUTH_SUCCESS","user":"deploy","path":"/auth/token","status":200}
