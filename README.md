@@ -1,8 +1,15 @@
-# LogSentinel
+<p align="center">
+  <img src="assets/banner.svg" alt="LogSentinel — Security Log Analyzer & Real-Time Threat Detector" width="100%" />
+</p>
 
-[![CI](https://github.com/SudhanshuSharma1506/log-sentinel/actions/workflows/ci.yml/badge.svg)](https://github.com/SudhanshuSharma1506/log-sentinel/actions/workflows/ci.yml)
-![Java](https://img.shields.io/badge/Java-25%20LTS-orange)
-![License](https://img.shields.io/badge/License-MIT-blue)
+<p align="center">
+  <a href="https://github.com/SudhanshuSharma1506/log-sentinel/actions/workflows/ci.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/SudhanshuSharma1506/log-sentinel/ci.yml?branch=main&style=for-the-badge&color=090C1A&labelColor=FF1E56&logo=githubactions&logoColor=white" alt="CI Status" />
+  </a>
+  <img src="https://img.shields.io/badge/Java-25%20LTS-090C1A?style=for-the-badge&logo=openjdk&logoColor=00F0FF&labelColor=090C1A" alt="Java 25 LTS" />
+  <img src="https://img.shields.io/badge/Dependencies-Zero-090C1A?style=for-the-badge&labelColor=FFBE0B&color=090C1A" alt="Zero Dependencies" />
+  <img src="https://img.shields.io/badge/License-MIT-090C1A?style=for-the-badge&labelColor=00F0FF&color=090C1A" alt="MIT License" />
+</p>
 
 **LogSentinel** is a lightweight, zero-dependency security log analyzer and real-time threat detector written in pure Java 25. It parses SSH/Linux authentication logs, HTTP access logs, and structured JSON Lines (`jsonl`) security events, correlates suspicious activity across sliding time windows, and outputs actionable alerts in terminal, JSON, or CSV formats.
 
@@ -40,6 +47,18 @@ flowchart LR
 
 ---
 
+## Detection Rules & Default Thresholds
+
+| Rule ID | Class | Default Threshold | Severity |
+| :--- | :--- | :--- | :--- |
+| `AUTH-BRUTE-FORCE` | `BruteForceRule` | `5` failures / `60s` window (`60s` cooldown) | `HIGH` / `CRITICAL` |
+| `AUTH-USERNAME-SPRAY` | `UsernameSprayRule` | `4` distinct accounts / `60s` window | `HIGH` |
+| `AUTH-SUCCESS-AFTER-FAILURES` | `CompromiseAfterFailureRule` | `3` prior failures followed by login success | `CRITICAL` |
+| `HTTP-INJECTION-PROBE` | `HttpInjectionRule` | Immediate match on SQLi / XSS / traversal payloads | `CRITICAL` |
+| `HTTP-DIRECTORY-SCAN` | `HttpDirectoryScanRule` | `5` probe/4xx requests / `60s` window | `MEDIUM` |
+
+---
+
 ## Quick Start
 
 ### Prerequisites
@@ -59,6 +78,18 @@ flowchart LR
 chmod +x scripts/build.sh
 ./scripts/build.sh
 ```
+
+### CLI Options
+
+| Flag | Values / Default | Purpose |
+| :--- | :--- | :--- |
+| `--format` | `console` (default), `json`, `csv` | Report output format |
+| `--out` | `<path>` | Write report to file instead of stdout |
+| `--threshold` | `5` | Override failure/probe count threshold |
+| `--window` | `60` (seconds) | Sliding correlation window duration |
+| `--min-severity` | `low`, `medium`, `high`, `critical` | Minimum alert severity to emit |
+| `--from-beginning` | `false` | Tail existing file contents on `watch` |
+| `--fail-on-alert` | `false` | Exit with code `2` when alerts are raised |
 
 ### CLI Usage
 
@@ -104,6 +135,7 @@ Top Offending Source IPs:
 ```text
 log-sentinel/
 ├── .github/workflows/ci.yml
+├── assets/banner.svg
 ├── samples/
 │   ├── access.log
 │   ├── auth.log
